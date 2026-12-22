@@ -536,7 +536,27 @@ export default function DemoShowcase() {
               >
                 (67) 9814-6621
               </a>
+              <a
+                href="https://www.google.com/maps/place/FR+Parafusos+-+Av.+Reynaldo+Massi+-+Vit%C3%B3ria,+Ivinhema+-+MS,+79740-000/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm font-semibold text-orange-400 hover:text-orange-300"
+              >
+                ★ 5,0 no Google · 11 avaliações ↗
+              </a>
             </div>
+          </div>
+
+          {/* Mapa */}
+          <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
+            <iframe
+              title="Mapa — FR Parafusos, Ivinhema — MS"
+              src="https://www.google.com/maps?q=FR+Parafusos,+Av.+Reynaldo+Massi,+Vit%C3%B3ria,+Ivinhema+-+MS,+79740-000&output=embed"
+              className="h-80 w-full border-0 sm:h-96"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>
