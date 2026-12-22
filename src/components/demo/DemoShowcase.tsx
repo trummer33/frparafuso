@@ -153,10 +153,13 @@ export default function DemoShowcase() {
           <button
             type="button"
             onClick={() => setOrderOpen(true)}
-            className="relative rounded-lg border border-orange-500/60 bg-orange-500/10 px-4 py-2 text-sm font-semibold text-orange-400 transition-colors hover:bg-orange-500/20"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-orange-500/60 bg-orange-500/10 px-3 py-2 text-sm font-semibold text-orange-400 transition-colors hover:bg-orange-500/20 sm:px-4"
           >
             Meu pedido
-            <span className="ml-1.5 rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-[#0d0f12]">
+            <span
+              key={orderCount}
+              className="fr-pop inline-block rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-[#0d0f12]"
+            >
               {orderCount}
             </span>
           </button>
@@ -167,6 +170,20 @@ export default function DemoShowcase() {
       <section id="top" className="relative overflow-hidden border-b border-white/10">
         <div className="fr-hazard h-1.5" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+          {/* Elementos decorativos flutuantes */}
+          <div className="pointer-events-none absolute -top-4 right-8 hidden lg:block" aria-hidden="true">
+            <svg width="120" height="120" viewBox="0 0 48 48" fill="none" className="fr-drift opacity-[0.12]">
+              <path d="M24 2 L42.5 12.5 L42.5 35.5 L24 46 L5.5 35.5 L5.5 12.5 Z" stroke="#f97316" strokeWidth="1" />
+              <path d="M24 7 L38.5 15.2 L38.5 32.8 L24 41 L9.5 32.8 L9.5 15.2 Z" stroke="#f97316" strokeWidth="1" />
+              <path d="M20 16 H28 M18 22 H30 M20 28 H28 M22 34 H26" stroke="#f97316" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+          </div>
+          <div className="pointer-events-none absolute bottom-10 right-40 hidden xl:block" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="1.4" className="fr-drift-slow opacity-[0.15]">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" strokeLinecap="round" />
+            </svg>
+          </div>
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
             Catálogo demonstração · Ivinhema — MS
           </p>
@@ -197,6 +214,30 @@ export default function DemoShowcase() {
         </div>
       </section>
 
+      {/* ===== Ticker industrial ===== */}
+      <div className="overflow-hidden border-b border-white/10 bg-[#0a0c0f] py-3" aria-hidden="true">
+        <div className="fr-marquee-track gap-10 text-xs font-bold uppercase tracking-[0.25em] text-gray-500">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0 gap-10">
+              {[
+                "Parafusos",
+                "Porcas",
+                "Arruelas",
+                "Buchas",
+                "Ferramentas",
+                "Fixadores",
+                "Orçamento pelo WhatsApp",
+                "Ivinhema — MS",
+              ].map((word) => (
+                <span key={`${half}-${word}`} className="flex items-center gap-10 whitespace-nowrap">
+                  {word} <span className="text-orange-500">◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ===== A loja ===== */}
       <section id="experiencia" className="border-b border-white/10">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -212,6 +253,21 @@ export default function DemoShowcase() {
             categoria, busca por código e medida, e orçamento rápido pelo
             WhatsApp — sem burocracia.
           </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {[
+              { big: "19+", label: "itens no catálogo de demonstração" },
+              { big: "6", label: "coleções organizadas" },
+              { big: "1", label: "pedido, direto no WhatsApp" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-5"
+              >
+                <p className="text-3xl font-extrabold text-orange-400">{stat.big}</p>
+                <p className="mt-1 text-sm text-gray-400">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -267,10 +323,10 @@ export default function DemoShowcase() {
                 key={name}
                 type="button"
                 onClick={() => setActiveCollection(name)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                   activeCollection === name
-                    ? "bg-orange-500 text-[#0d0f12]"
-                    : "border border-white/15 text-gray-300 hover:border-orange-500/60"
+                    ? "scale-105 bg-orange-500 text-[#0d0f12] shadow-md shadow-orange-500/25"
+                    : "border border-white/15 text-gray-300 hover:-translate-y-0.5 hover:border-orange-500/60"
                 }`}
               >
                 {name}{" "}
@@ -292,10 +348,13 @@ export default function DemoShowcase() {
             Nenhum produto encontrado.
           </div>
         ) : (
-          grouped.map(([collection, items]) => (
+          grouped.map(([collection, items], gi) => (
             <div key={collection} className="mt-10">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 className="text-lg font-extrabold uppercase tracking-wide">
+                <h3 className="flex items-baseline gap-3 text-lg font-extrabold uppercase tracking-wide">
+                  <span className="text-sm font-black text-orange-500/60">
+                    {String(gi + 1).padStart(2, "0")}
+                  </span>
                   Coleção <span className="text-orange-400">{collection}</span>
                 </h3>
                 <span className="text-xs uppercase tracking-widest text-gray-500">
@@ -304,12 +363,13 @@ export default function DemoShowcase() {
               </div>
 
               <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((product) => {
+                {items.map((product, pi) => {
                   const inOrder = countInOrder(product);
                   return (
                     <article
                       key={product.id}
-                      className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/5"
+                      className="fr-rise fr-shine group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-xl hover:shadow-orange-500/10"
+                      style={{ animationDelay: `${(gi * 3 + pi) * 0.06}s` }}
                     >
                       {/* Fotografia — placeholder elegante até as fotos reais */}
                       <div className="relative flex aspect-video items-center justify-center overflow-hidden border-b border-white/5 bg-gradient-to-br from-[#161a20] to-[#0d0f12]">
@@ -392,7 +452,7 @@ export default function DemoShowcase() {
           ))
         )}
 
-        <div className="mt-12 rounded-xl border border-orange-500/30 bg-orange-500/5 p-6 text-center">
+        <div className="mt-12 rounded-xl border border-orange-500/30 bg-gradient-to-r from-orange-500/10 via-orange-500/5 to-transparent p-8 text-center">
           <p className="text-sm text-gray-300">
             Não encontrou o item? Peça o catálogo atualizado ou descreva o que
             precisa:
