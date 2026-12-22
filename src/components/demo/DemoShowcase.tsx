@@ -392,20 +392,36 @@ export default function DemoShowcase() {
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/10 p-5">
               <p className="text-[11px] uppercase tracking-widest text-gray-500">Endereço</p>
-              <p className="mt-1 text-sm text-gray-300">Ivinhema — Mato Grosso do Sul</p>
+              <p className="mt-1 text-sm text-gray-300">
+                Av. Reynaldo Massi — Vitória, Ivinhema — MS
+                <br />
+                CEP 79740-000
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=FR+Parafusos+Av.+Reynaldo+Massi+Vit%C3%B3ria+Ivinhema+MS"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-xs font-semibold uppercase tracking-widest text-orange-400 hover:text-orange-300"
+              >
+                Abrir rota ↗
+              </a>
             </div>
             <div className="rounded-xl border border-white/10 p-5">
               <p className="text-[11px] uppercase tracking-widest text-gray-500">Atendimento</p>
-              <p className="mt-1 text-sm text-gray-300">A definir pela loja</p>
+              <p className="mt-1 text-sm text-gray-300">Confirme pelo WhatsApp</p>
             </div>
             <div className="rounded-xl border border-white/10 p-5">
               <p className="text-[11px] uppercase tracking-widest text-gray-500">Contato</p>
-              <p className="mt-1 text-sm text-gray-300">WhatsApp comercial</p>
+              <a
+                href="https://wa.me/5567998146621"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block text-sm text-gray-300 hover:text-orange-400"
+              >
+                (67) 99814-6621
+              </a>
             </div>
           </div>
-          <p className="mt-6 text-xs text-gray-600">
-            Dados reais de endereço e horário entram no catálogo oficial.
-          </p>
         </div>
       </section>
 

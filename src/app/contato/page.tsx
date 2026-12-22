@@ -96,8 +96,7 @@ export default async function ContactPage() {
               </a>
             )}
 
-            {(locationLine || settings.business_hours) && (
-              <div className="rounded-xl border border-gray-200 bg-white p-5">
+            <div className="rounded-xl border border-gray-200 bg-white p-5">
                 <div className="flex items-start gap-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orange-100">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -125,7 +124,6 @@ export default async function ContactPage() {
                   </a>
                 )}
               </div>
-            )}
           </div>
 
           {/* Mapa */}

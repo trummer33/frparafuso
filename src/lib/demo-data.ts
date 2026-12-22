@@ -22,7 +22,7 @@ export interface DemoCollection {
   items: DemoProduct[];
 }
 
-export const DEMO_WHATSAPP = ""; // número comercial — preencher com dados reais
+export const DEMO_WHATSAPP = "5567998146621"; // FR Parafusos — (67) 99814-6621
 
 export const DEMO_COLLECTIONS: DemoCollection[] = [
   {
