@@ -260,7 +260,12 @@ export default function DemoShowcase() {
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
-              { big: "19+", label: "itens no catálogo de demonstração" },
+              {
+                big: "5,0",
+                stars: true,
+                label: "no Google · 11 avaliações",
+                href: "https://www.google.com/maps/place/FR+Parafusos+-+Av.+Reynaldo+Massi+-+Vit%C3%B3ria,+Ivinhema+-+MS,+79740-000/",
+              },
               { big: "6", label: "coleções organizadas" },
               { big: "1", label: "pedido, direto no WhatsApp" },
             ].map((stat) => (
@@ -268,8 +273,26 @@ export default function DemoShowcase() {
                 key={stat.label}
                 className="rounded-xl border border-white/10 bg-white/[0.03] p-5"
               >
-                <p className="text-3xl font-extrabold text-orange-400">{stat.big}</p>
-                <p className="mt-1 text-sm text-gray-400">{stat.label}</p>
+                <p className="flex items-baseline gap-2 text-3xl font-extrabold text-orange-400">
+                  {stat.big}
+                  {stat.stars && (
+                    <span className="text-xl text-orange-400" aria-hidden="true">
+                      ★★★★★
+                    </span>
+                  )}
+                </p>
+                {stat.href ? (
+                  <a
+                    href={stat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-sm text-gray-400 underline-offset-2 hover:text-orange-400 hover:underline"
+                  >
+                    {stat.label} ↗
+                  </a>
+                ) : (
+                  <p className="mt-1 text-sm text-gray-400">{stat.label}</p>
+                )}
               </div>
             ))}
           </div>
