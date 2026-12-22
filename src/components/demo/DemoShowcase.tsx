@@ -24,6 +24,13 @@ const NAV = [
 ];
 
 function whatsappUrl(items: OrderItem[]): string {
+  const digits = DEMO_WHATSAPP.replace(/\D/g, "");
+  const base = digits ? `https://wa.me/${digits}` : "https://wa.me/";
+  if (items.length === 0) {
+    const msg =
+      "Olá! Vim pelo site da FR Parafusos e gostaria de mais informações sobre parafusos e fixadores.";
+    return `${base}?text=${encodeURIComponent(msg)}`;
+  }
   const lines = [
     "Olá! Gostaria de solicitar um orçamento:",
     "",
@@ -36,8 +43,6 @@ function whatsappUrl(items: OrderItem[]): string {
     "Nome:",
     "Telefone:",
   ];
-  const digits = DEMO_WHATSAPP.replace(/\D/g, "");
-  const base = digits ? `https://wa.me/${digits}` : "https://wa.me/";
   return `${base}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
@@ -501,12 +506,12 @@ export default function DemoShowcase() {
             <div className="rounded-xl border border-white/10 p-5">
               <p className="text-[11px] uppercase tracking-widest text-gray-500">Contato</p>
               <a
-                href="https://wa.me/5567998146621"
+                href="https://wa.me/556798146621"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1 block text-sm text-gray-300 hover:text-orange-400"
               >
-                (67) 99814-6621
+                (67) 9814-6621
               </a>
             </div>
           </div>
