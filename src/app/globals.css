@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FR Parafusos — Identidade visual
+   Base grafite, destaques em âmbar/laranja industrial,
+   tipografia forte e cards bem definidos.
+   ============================================================ */
+
+:root {
+  --fr-navy: #0f1e35;
+  --fr-navy-deep: #0a1526;
+  --fr-navy-soft: #1b2d4a;
+  --fr-orange: #f97316;
+  --fr-orange-deep: #ea580c;
+  --fr-gray: #6b7280;
+  --fr-gray-light: #f3f4f6;
+  --fr-line: #e5e7eb;
+}
+
+@theme {
+  --color-brand: var(--fr-navy);
+  --color-brand-deep: var(--fr-navy-deep);
+  --color-brand-soft: var(--fr-navy-soft);
+  --color-accent: var(--fr-orange);
+  --color-accent-deep: var(--fr-orange-deep);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--fr-graphite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faixa listada diagonal — motivo visual da marca (estilo fita industrial) */
+.fr-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--fr-orange) 0 14px,
+    var(--fr-navy) 14px 28px
+  );
+}
+
+/* Textura sutil de fundo escuro */
+.fr-dark-texture {
+  background-color: var(--fr-navy-deep);
+  background-image: radial-gradient(
+      circle at 20% 20%,
+      rgba(249, 115, 22, 0.07) 0,
+      transparent 40%
+    ),
+    radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.04) 0, transparent 45%);
+}
+
+/* Cartões de produto */
+.fr-card {
+  @apply bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-200;
+}
+.fr-card:hover {
+  @apply border-orange-400 shadow-lg shadow-orange-100/60 -translate-y-0.5;
+}
+
+/* Botões */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white transition-colors hover:bg-orange-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:opacity-50;
+}
+.btn-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f1e35] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1b2d4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f1e35] focus-visible:ring-offset-2 disabled:opacity-50;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gray-300 px-5 py-3 font-semibold text-gray-800 transition-colors hover:border-orange-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:opacity-50;
+}
+.btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2;
+}
+
+/* Campos de formulário */
+.field {
+  @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition-colors focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200;
+}
+.field-label {
+  @apply mb-1.5 block text-sm font-semibold text-gray-700;
+}
+
+/* Animações discretas */
+@keyframes fr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fr-fade-up {
+  animation: fr-fade-up 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-fade-up {
+    animation: none;
+  }
+}
