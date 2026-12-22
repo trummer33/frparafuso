@@ -1,15 +1,13 @@
-# FR Parafusos — Site comercial
+# FR Parafusos — Catálogo de demonstração
 
-Site profissional para a **FR Parafusos** (Ivinhema — MS): catálogo de
-parafusos, fixadores e ferramentas com busca inteligente e solicitações de
-orçamento direto pelo WhatsApp.
+Vitrine de demonstração para a **FR Parafusos** (Ivinhema — MS): catálogo de
+parafusos, fixadores e ferramentas com busca, lista de pedido e envio direto
+pelo WhatsApp. Página única, estática, sem banco de dados.
 
 ## Stack
 
 - **Next.js 15** (App Router) + **TypeScript**
 - **Tailwind CSS 4**
-- **Supabase** — banco de dados (PostgreSQL), armazenamento de imagens e RLS
-- Autenticação do painel via senha (cookie httpOnly assinado, `ADMIN_PASSWORD`)
 
 ## Como rodar
 
@@ -18,66 +16,32 @@ npm install
 npm run dev
 ```
 
-O site abre em `http://localhost:3000`. Sem Supabase configurado ele funciona
-com catálogo vazio (nada é inventado); o painel avisa que o banco falta.
+O site abre em `http://localhost:3000`.
 
-## Configuração do Supabase (obrigatório para produção)
+## Como editar o catálogo
 
-1. Crie um projeto em [supabase.com](https://supabase.com).
-2. Abra o **SQL Editor** e execute o conteúdo de [`supabase/schema.sql`](supabase/schema.sql).
-   Isso cria as tabelas (`products`, `categories`, `quotes`, `store_settings`),
-   o bucket de imagens `product-images` e as políticas de segurança (RLS).
-3. Copie `env.example` para `.env.local` e preencha:
+Os produtos ficam em `src/lib/demo-data.ts` — são dados de exemplo (sem
+preços, exibem "Consulte o preço"). Para editar:
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sua_publishable_key   # Settings > API
-SUPABASE_SECRET_KEY=sua_secret_key                  # SOMENTE no servidor
-ADMIN_PASSWORD=uma-senha-forte
-NEXT_PUBLIC_WHATSAPP=5567999999999                  # opcional; o número cadastrado no painel tem prioridade
-```
-
-## Painel administrativo
-
-- Acesse `/admin` e entre com a senha do `ADMIN_PASSWORD`.
-- **Orçamentos**: veja as solicitações recebidas, filtre por status e atualize
-  (novo → em atendimento → orçamento enviado → concluído/cancelado).
-- **Produtos**: cadastre, edite, exclua, envie fotografias (upload para o
-  bucket do Supabase) e marque produtos para destaque na página inicial.
-  Preço vazio = "Consulte o preço" no site.
-- **Categorias**: gerencie as categorias do catálogo (nome, descrição, ordem).
-- **Configurações**: dados reais da loja — WhatsApp, telefone, endereço,
-  horário, mapa do Google (URL de incorporação) e redes sociais.
-
-### Segurança
-
-- Todas as páginas e ações do painel verificam a sessão no servidor.
-- A `SUPABASE_SECRET_KEY` nunca vai para o navegador (apenas `NEXT_PUBLIC_*`).
-- RLS no banco: o papel público só lê catálogo e configurações ativas;
-  escrita somente pela chave de servidor.
+- **Produtos**: edite o array `DEMO_COLLECTIONS` (coleções e itens).
+- **WhatsApp da loja**: constante `DEMO_WHATSAPP` no mesmo arquivo
+  (atualmente (67) 99814-6621).
 
 ## Estrutura
 
 ```
 src/
-  app/
-    page.tsx              # Página inicial
-    produtos/             # Catálogo + busca/filtros + página do produto
-    orcamento/            # Solicitação de orçamento (multi-produto → WhatsApp)
-    contato/              # Contato, mapa e botão de rota
-    admin/                # Painel (login, orçamentos, produtos, categorias, config)
-    api/quotes/           # Registro de solicitações no banco
-  components/             # Header, footer, cards, busca, formulário de orçamento
-  lib/                    # Supabase, autenticação, tipos, camada de dados
-supabase/schema.sql       # Schema completo do banco
+  app/page.tsx                    # Página principal (vitrine)
+  components/demo/DemoShowcase.tsx  # Catálogo, busca, pedido e WhatsApp
+  lib/demo-data.ts                # Dados do catálogo de demonstração
 ```
 
-## Funcionalidades testadas
+## Funcionalidades
 
-- Build de produção sem erros (`npm run build`).
-- Login do painel: senha errada é rejeitada; senha correta abre o painel.
-- Formulário de orçamento: validação de nome/telefone/quantidade funciona;
-  a mensagem é montada no formato combinado e aberta no WhatsApp para o
-  cliente confirmar o envio (nada é enviado automaticamente).
-- Busca do catálogo cobre nome, categoria, código, marca, medidas e
-  especificações, com filtro por categoria e ordenação.
+- Catálogo com 19 produtos fictícios em 6 coleções (parafusos, porcas,
+  arruelas, buchas, ferramentas, acessórios).
+- Busca por nome, descrição e tags; filtro por coleção; ordenação.
+- Lista de pedido ("Meu pedido") com quantidades e modal de detalhes.
+- Envio do pedido formatado pelo WhatsApp da loja (o cliente confirma o
+  envio no WhatsApp).
+- Endereço e telefone reais da loja na seção de localização.
