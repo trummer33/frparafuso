@@ -1,0 +1,1 @@
+﻿Remove Supabase e painel admin; vitrine de demonstracao vira a pagina principal

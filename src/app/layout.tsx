@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { getSettings } from "@/lib/data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,16 +8,14 @@ const inter = Inter({
   display: "swap",
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSettings();
-  return {
-    title: {
-      default: `${settings.company_name} | Parafusos, fixadores e ferramentas`,
-      template: `%s | ${settings.company_name}`,
-    },
-    description: settings.description,
-  };
-}
+export const metadata: Metadata = {
+  title: {
+    default: "FR Parafusos | Parafusos, fixadores e ferramentas",
+    template: "%s | FR Parafusos",
+  },
+  description:
+    "Catálogo FR Parafusos — parafusos, porcas, arruelas, buchas, ferramentas e acessórios. Monte sua lista e envie pelo WhatsApp.",
+};
 
 export default function RootLayout({
   children,
