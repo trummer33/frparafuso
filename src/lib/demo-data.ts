@@ -13,6 +13,7 @@ export interface DemoProduct {
   description: string;
   tags: string[];
   price: number | null;
+  image: string | null;
   orientation?: string;
   featured?: boolean;
 }
@@ -32,6 +33,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "psx-cabeca",
         name: "Parafuso Sextavado",
         collection: "Parafusos",
+        image: null,
         subtitle: "ABNT · Classe 8.8 · Zincado",
         description:
           "Parafuso sextavado em aço zincado, cabeça sextavada, rotação métrica. Medidas comuns de M6 a M20.",
@@ -44,6 +46,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "fr-bussola",
         name: "Parafuso Fusor",
         collection: "Parafusos",
+        image: null,
         subtitle: "Forro · Madeira · Aço",
         description:
           "Parafuso fusor com ponta autoperfurante, indicado para fixação em perfis metálicos e forro.",
@@ -54,6 +57,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ps-wood",
         name: "Parafuso para Madeira",
         collection: "Parafusos",
+        image: null,
         subtitle: "Fenda · Fosco · Gold",
         description:
           "Parafuso rosca parcial para madeira, acabamento fosco, cabeça chata com fenda.",
@@ -64,6 +68,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ps-self",
         name: "Parafuso Autoperfurante",
         collection: "Parafusos",
+        image: null,
         subtitle: "Telha · Metal",
         description:
           "Parafuso autoperfurante com ponteira de broca, para fixação direta em telhas metálicas.",
@@ -74,6 +79,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ps-maq",
         name: "Parafuso Máquina",
         collection: "Parafusos",
+        image: null,
         subtitle: "Roça inteira · Zincado",
         description:
           "Parafuso máquina com roca inteira, cabeça sextavada, para fixações em metal.",
@@ -89,6 +95,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "pc-hex",
         name: "Porca Sextavada",
         collection: "Porcas",
+        image: null,
         subtitle: "ABNT · Din 934",
         description:
           "Porca sextavada métrica em aço, rosca normal, various medidas de M4 a M24.",
@@ -100,6 +107,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "pc-trava",
         name: "Porca de Trava",
         collection: "Porcas",
+        image: null,
         subtitle: "Nylon Insert",
         description:
           "Porca sextavada com anel de nylon para travamento, resistente à vibração.",
@@ -110,6 +118,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "pc-por",
         name: "Porca em U",
         collection: "Porcas",
+        image: null,
         subtitle: "Tecnologia · Galvanizada",
         description:
           "Porca em U para fixação em perfis e estruturas, acabamento galvanizado.",
@@ -125,6 +134,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ar-lisa",
         name: "Arruela Lisa",
         collection: "Arruelas",
+        image: null,
         subtitle: "Aço · Zincada",
         description:
           "Arruela lisa para distribuição de carga, medida métrica padrão.",
@@ -135,6 +145,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ar-dente",
         name: "Arruela de Dente",
         collection: "Arruelas",
+        image: null,
         subtitle: "Dente externo · Zincada",
         description:
           "Arruela de dente externo para maior aderência contra vibração.",
@@ -145,6 +156,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ar-onda",
         name: "Arruela de Onda",
         collection: "Arruelas",
+        image: null,
         subtitle: "Elástica",
         description:
           "Arruela de onda elástica para compensar folgas e manter tensão.",
@@ -160,6 +172,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "bu-nylon",
         name: "Bucha de Nylon",
         collection: "Buchas e Fixadores",
+        image: null,
         subtitle: "Alvenaria",
         description:
           "Bucha de nylon para alvenaria e concreto, com parafuso compatível.",
@@ -171,6 +184,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "bu-chumbadora",
         name: "Bucha Chumbadora",
         collection: "Buchas e Fixadores",
+        image: null,
         subtitle: "Presa",
         description:
           "Bucha chumbadora metálica para paredes ocas e alvenaria.",
@@ -181,6 +195,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "fx-borracha",
         name: "Ponta de Fixação em Borracha",
         collection: "Buchas e Fixadores",
+        image: null,
         subtitle: "Vedação",
         description:
           "Ponta de fixação em borracha para vedação e absorção de impacto.",
@@ -196,6 +211,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ft-chave",
         name: "Jogo de Chaves Combinadas",
         collection: "Ferramentas",
+        image: null,
         subtitle: "Aço · Cromo",
         description:
           "Jogo de chaves combinadas em aço cromo-vanádio, medidas métricas.",
@@ -206,6 +222,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ft-fita",
         name: "Fita Veda Rosca",
         collection: "Ferramentas",
+        image: null,
         subtitle: "PTEE",
         description:
           "Fita veda rosca em PTEE para vedação de conexões roscadas.",
@@ -216,6 +233,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ft-serra",
         name: "Serra Copo",
         collection: "Ferramentas",
+        image: null,
         subtitle: " Madeira · Metal",
         description:
           "Serra copo para furos em madeira e chapas finas.",
@@ -231,6 +249,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ac-cantoneira",
         name: "Cantoneira Metálica",
         collection: "Acessórios",
+        image: null,
         subtitle: "Galvanizada",
         description:
           "Cantoneira galvanizada para reforço estrutural e fixações.",
@@ -241,6 +260,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         id: "ac-parafuso-roseta",
         name: "Parafuso com Roseta",
         collection: "Acessórios",
+        image: null,
         subtitle: "Acabamento",
         description:
           "Parafuso com roseta para acabamento em fixações aparentes.",

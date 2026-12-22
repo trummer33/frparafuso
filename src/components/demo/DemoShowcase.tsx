@@ -166,7 +166,7 @@ export default function DemoShowcase() {
       {/* ===== Hero ===== */}
       <section id="top" className="relative overflow-hidden border-b border-white/10">
         <div className="fr-hazard h-1.5" aria-hidden="true" />
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
             Catálogo demonstração · Ivinhema — MS
           </p>
@@ -309,52 +309,80 @@ export default function DemoShowcase() {
                   return (
                     <article
                       key={product.id}
-                      className="flex flex-col rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-orange-500/40"
+                      className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/5"
                     >
-                      {product.featured && (
-                        <span className="mb-3 self-start rounded-full bg-orange-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-orange-400">
-                          Destaque
-                        </span>
-                      )}
-                      <p className="text-[11px] font-semibold uppercase tracking-widest text-orange-400">
-                        {product.subtitle}
-                      </p>
-                      <h4 className="mt-1 text-lg font-bold text-white">
-                        {product.name}
-                      </h4>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">
-                        {product.description}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {product.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-gray-300"
-                          >
-                            {tag}
+                      {/* Fotografia — placeholder elegante até as fotos reais */}
+                      <div className="relative flex aspect-video items-center justify-center overflow-hidden border-b border-white/5 bg-gradient-to-br from-[#161a20] to-[#0d0f12]">
+                        {product.image ? (
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <>
+                            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3a4150" strokeWidth="1.2" aria-hidden="true">
+                              <circle cx="12" cy="12" r="3.2" />
+                              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" strokeLinecap="round" />
+                            </svg>
+                            <div className="fr-hazard absolute inset-x-0 bottom-0 h-1 opacity-40" aria-hidden="true" />
+                          </>
+                        )}
+                        {product.featured && (
+                          <span className="absolute left-3 top-3 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#0d0f12]">
+                            Destaque
                           </span>
-                        ))}
+                        )}
                       </div>
-                      <p className="mt-3 text-sm font-bold text-white">
-                        {product.price === null
-                          ? "Consulte o preço"
-                          : `R$ ${product.price.toFixed(2)}`}
-                      </p>
-                      <div className="mt-4 flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setDetail(product)}
-                          className="flex-1 rounded-lg border border-white/15 px-3 py-2 text-sm font-semibold text-gray-200 transition-colors hover:border-orange-500/60"
-                        >
-                          Detalhes
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => addToOrder(product)}
-                          className="flex-1 rounded-lg bg-orange-500 px-3 py-2 text-sm font-bold text-[#0d0f12] transition-colors hover:bg-orange-400"
-                        >
-                          {inOrder > 0 ? `Adicionado (${inOrder})` : "Adicionar"}
-                        </button>
+
+                      <div className="flex flex-1 flex-col p-5">
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-orange-400">
+                          {product.subtitle}
+                        </p>
+                        <h4 className="mt-1 text-lg font-bold text-white">
+                          {product.name}
+                        </h4>
+                        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">
+                          {product.description}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {product.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-gray-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="mt-4 flex items-center justify-between gap-2">
+                          <p className="text-sm font-bold text-white">
+                            {product.price === null
+                              ? "Consulte o preço"
+                              : `R$ ${product.price.toFixed(2)}`}
+                          </p>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setDetail(product)}
+                              className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-gray-200 transition-colors hover:border-orange-500/60"
+                            >
+                              Detalhes
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addToOrder(product)}
+                              className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
+                                inOrder > 0
+                                  ? "bg-orange-400 text-[#0d0f12]"
+                                  : "bg-orange-500 text-[#0d0f12] hover:bg-orange-400"
+                              }`}
+                            >
+                              {inOrder > 0 ? `No pedido (${inOrder})` : "Adicionar"}
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </article>
                   );
