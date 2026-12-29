@@ -198,9 +198,10 @@ export default function DemoShowcase() {
             Meu pedido
             <span
               key={orderCount}
+              aria-label={`${orderCount} unidades`}
               className="inline-block rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-[#0d0f12]"
             >
-              {orderCount}
+              {orderCount > 999 ? "999+" : orderCount}
             </span>
           </button>
         </div>
@@ -208,31 +209,38 @@ export default function DemoShowcase() {
 
       {/* ===== Hero ===== */}
       <section id="top" className="bg-[#171b21]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 md:py-8 flex items-center justify-between">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4 md:py-6 flex items-center justify-between">
           <div>
             <p className="text-xs font-bold tracking-widest uppercase text-orange-400">
               Ivinhema · MS
             </p>
-            <h1 className="mt-2 max-w-lg text-3xl sm:text-5xl font-extrabold tracking-tight">
+            <h1 className="mt-2 max-w-lg text-[26px] leading-tight sm:text-5xl font-extrabold tracking-tight">
               Os fixadores certos para o seu projeto.
             </h1>
             <p className="mt-3 text-sm sm:text-base text-gray-300">
               Monte seu pedido e solicite um orçamento pelo WhatsApp.
             </p>
-            <a href="#catalogo" className="btn-primary mt-5">
+            <a href="#catalogo" className="btn-primary mt-3">
               Explorar catálogo ↓
             </a>
           </div>
           <ProductDrawing hero id="psx-cabeca" />
         </div>
       </section>
-      <section id="catalogo" className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section id="catalogo" className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
         <h2 className="text-2xl font-bold">Catálogo</h2>
         <p className="mt-1 text-xs text-gray-400">
-          Vitrine de demonstração com produtos fictícios. Dados do catálogo
-          oficial serão cadastrados pela loja.
+          Catálogo demonstrativo com produtos fictícios.
         </p>
-        <div className="mt-4 grid grid-cols-[1fr_112px] gap-2 sm:flex">
+        <div
+          className="sticky top-[57px] z-30 mt-2 grid grid-cols-[minmax(0,1fr)_112px] gap-2 bg-[#0d0f12] py-2 sm:flex"
+          onChangeCapture={(event) => {
+            const section = event.currentTarget.closest("section");
+            if (section && section.getBoundingClientRect().top < 0) {
+              section.scrollIntoView({ behavior: "instant" });
+            }
+          }}
+        >
           <div className="relative col-span-2 flex-1">
             <input
               type="search"
@@ -259,6 +267,7 @@ export default function DemoShowcase() {
           </div>
           <select
             aria-label="Categoria"
+            data-active={activeCollection !== "Todos"}
             value={activeCollection}
             onChange={(e) => setActiveCollection(e.target.value)}
           >
@@ -280,7 +289,7 @@ export default function DemoShowcase() {
           </select>
         </div>
 
-        <p className="my-3 text-sm text-gray-400" aria-live="polite">
+        <p className="mb-3 text-sm text-gray-400" aria-live="polite">
           {filtered.length}{" "}
           {filtered.length === 1
             ? "produto encontrado"
@@ -317,7 +326,7 @@ export default function DemoShowcase() {
                       )}
                     </div>
                     <div className="p-4 pb-3">
-                      <h3 className="font-bold">{product.name}</h3>
+                      <h3 className="min-h-12 font-bold">{product.name}</h3>
                       <p className="text-sm mt-1 text-gray-300">
                         {product.subtitle}
                       </p>

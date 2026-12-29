@@ -96,3 +96,16 @@ select {
     padding-inline: 6px;
   }
 }
+
+select[data-active="true"] {
+  border-color: var(--fr-orange);
+  color: #ffad70;
+}
+#catalogo article {
+  scroll-margin-top: 8rem;
+}
+@media (min-width: 640px) {
+  #catalogo article {
+    scroll-margin-top: 5rem;
+  }
+}
