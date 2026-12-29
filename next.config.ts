@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/vitrine-fr/index.html" }], afterFiles: [], fallback: [] };
+  },
 };
-
 export default nextConfig;
