@@ -4,11 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Demonstração de catálogo da FR Parafusos em Ivinhema, MS. Ferragens, elétrica, hidráulica, pintura e ferramentas.">
 <title>FR Parafusos | Ferragens e ferramentas</title>
+<link rel="icon" type="image/svg+xml" href="/vitrine-fr/favicon.svg">
+<meta name="theme-color" content="#123e6b">
 <link rel="stylesheet" href="/vitrine-fr/style.css">
 </head>
 <body>
 <header class="header"><div class="container header-row">
-<a class="brand" href="#inicio" aria-label="FR Parafusos, início"><span class="brand-mark">FR<span class="mark-dot"></span></span><span><strong>FR PARAFUSOS</strong><small>FERRAGENS &amp; FERRAMENTAS</small></span></a>
+<a class="brand" href="#inicio" aria-label="FR Parafusos, início"><img class="brand-logo" src="/vitrine-fr/favicon.svg" alt="" width="48" height="48"><span><strong>FR PARAFUSOS</strong><small>FERRAGENS &amp; FERRAMENTAS</small></span></a>
 <nav aria-label="Navegação"><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#contato">Localização</a></nav>
 <button class="cart-trigger" id="cartOpen" aria-label="Abrir minha lista de orçamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h2l2 11h11l2-8H7M9 21h.01M18 21h.01" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Minha lista</span><b id="cartCount">0</b></button>
 </div></header>
@@ -34,9 +36,9 @@
 <div class="art-footer"><span>Ilustração conceitual</span><span>FR • CATÁLOGO DIGITAL</span></div></div></div></section>
 <section class="categories-section" id="categorias"><div class="container"><div class="section-heading"><div><span class="kicker">ENCONTRE O QUE PRECISA</span><h2>Compre por categoria</h2></div><p>Da instalação ao acabamento.</p></div><div class="category-grid" id="categoryCards"></div></div></section>
 <section class="catalog-section" id="catalogo"><div class="container"><div class="section-heading catalog-heading"><div><span class="kicker">VITRINE DE PRODUTOS</span><h2>Monte sua lista</h2><p>Escolha os itens e informe as quantidades no orçamento.</p></div><span class="availability">Consulte disponibilidade</span></div>
-<div class="controls"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Buscar produto, categoria ou aplicação..." aria-label="Buscar produto"></label>
+<div class="controls"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Buscar produtos..." aria-label="Buscar produto"></label>
 <label class="select-box"><span>Categoria</span><select id="categorySelect" aria-label="Filtrar categoria"></select></label>
-<label class="select-box"><span>Ordenar</span><select id="sort"><option value="default">Recomendados</option><option value="az">Nome A–Z</option></select></label></div>
+<label class="select-box"><span>Ordenar</span><select id="sort"><option value="default">Destaques</option><option value="az">Nome A–Z</option></select></label></div>
 <div class="filter-bar"><p id="count" aria-live="polite"></p><button class="text-button" id="clearFilters">Limpar filtros</button></div>
 <div class="product-grid" id="productGrid"></div><div id="emptyState" class="empty-state" hidden><h3>Não encontrou o que procura?</h3><p>Descreva o produto e acrescente à sua lista.</p><button class="button navy" id="emptyOrder">Adicionar item personalizado</button></div></div></section>
 <section class="how"><div class="container"><div class="section-heading"><div><span class="kicker">RÁPIDO E SEM COMPLICAÇÃO</span><h2>Seu orçamento em três passos</h2></div></div><div class="step-grid"><article><b>1</b><h3>Escolha seus itens</h3><p>Pesquise por nome, medida ou categoria.</p></article><article><b>2</b><h3>Monte a lista</h3><p>Informe quantidades e medidas desejadas.</p></article><article><b>3</b><h3>Consulte a loja</h3><p>Copie a lista ou abra o WhatsApp para solicitar orçamento.</p></article></div></div></section>
