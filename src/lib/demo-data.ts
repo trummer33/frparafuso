@@ -36,7 +36,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         image: null,
         subtitle: "ABNT · Classe 8.8 · Zincado",
         description:
-          "Parafuso sextavado em aço zincado, cabeça sextavada, rotação métrica. Medidas comuns de M6 a M20.",
+          "Parafuso sextavado em aço zincado, cabeça sextavada, rosca métrica. Medidas comuns de M6 a M20.",
         tags: ["Zincado", "Classe 8.8", "Métrico"],
         price: null,
         featured: true,
@@ -80,10 +80,10 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         name: "Parafuso Máquina",
         collection: "Parafusos",
         image: null,
-        subtitle: "Roça inteira · Zincado",
+        subtitle: "Rosca inteira · Zincado",
         description:
-          "Parafuso máquina com roca inteira, cabeça sextavada, para fixações em metal.",
-        tags: ["Roça inteira", "Zincado"],
+          "Parafuso máquina com rosca inteira, cabeça sextavada, para fixações em metal.",
+        tags: ["Rosca inteira", "Zincado"],
         price: null,
       },
     ],
@@ -96,9 +96,9 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         name: "Porca Sextavada",
         collection: "Porcas",
         image: null,
-        subtitle: "ABNT · Din 934",
+        subtitle: "ABNT · DIN 934",
         description:
-          "Porca sextavada métrica em aço, rosca normal, various medidas de M4 a M24.",
+          "Porca sextavada métrica em aço, rosca normal, várias medidas de M4 a M24.",
         tags: ["Sextavada", "Zincada"],
         price: null,
         featured: true,
@@ -223,10 +223,10 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         name: "Fita Veda Rosca",
         collection: "Ferramentas",
         image: null,
-        subtitle: "PTEE",
+        subtitle: "PTFE",
         description:
-          "Fita veda rosca em PTEE para vedação de conexões roscadas.",
-        tags: ["PTEE", "Vedação"],
+          "Fita veda rosca em PTFE para vedação de conexões roscadas.",
+        tags: ["PTFE", "Vedação"],
         price: null,
       },
       {
@@ -234,7 +234,7 @@ export const DEMO_COLLECTIONS: DemoCollection[] = [
         name: "Serra Copo",
         collection: "Ferramentas",
         image: null,
-        subtitle: " Madeira · Metal",
+        subtitle: "Madeira · Metal",
         description:
           "Serra copo para furos em madeira e chapas finas.",
         tags: ["Copo", "Corte"],

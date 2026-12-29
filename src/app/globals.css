@@ -31,173 +31,68 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: var(--fr-graphite);
+  background: #0d0f12;
+  color: #f3f4f6;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Faixa listada diagonal — motivo visual da marca (estilo fita industrial) */
-.fr-hazard {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--fr-orange) 0 14px,
-    var(--fr-navy) 14px 28px
-  );
+html {
+  scroll-padding-top: 64px;
+  color-scheme: dark;
 }
-
-/* Textura sutil de fundo escuro */
-.fr-dark-texture {
-  background-color: var(--fr-navy-deep);
-  background-image: radial-gradient(
-      circle at 20% 20%,
-      rgba(249, 115, 22, 0.07) 0,
-      transparent 40%
-    ),
-    radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.04) 0, transparent 45%);
+body:has(dialog[open]) {
+  overflow: hidden;
 }
-
-/* Cartões de produto */
-.fr-card {
-  @apply bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-200;
+button,
+select {
+  cursor: pointer;
 }
-.fr-card:hover {
-  @apply border-orange-400 shadow-lg shadow-orange-100/60 -translate-y-0.5;
+select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.65rem 0.5rem;
+  background: #1b2027;
+  border: 1px solid #393e44;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
 }
-
-/* Botões */
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white transition-colors hover:bg-orange-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:opacity-50;
+.btn-primary,
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  background: var(--fr-orange);
+  color: #101214;
+  border-radius: 0.5rem;
+  font-weight: 700;
 }
-.btn-dark {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f1e35] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1b2d4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f1e35] focus-visible:ring-offset-2 disabled:opacity-50;
+.add {
+  font-size: 0.875rem;
+  background: #323943;
+  color: white;
 }
-.btn-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gray-300 px-5 py-3 font-semibold text-gray-800 transition-colors hover:border-orange-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:opacity-50;
+.btn-primary:hover,
+.add:hover {
+  background: #ff923e;
+  color: #101214;
 }
-.btn-whatsapp {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2;
+:focus-visible {
+  outline: 2px solid #ff923e;
+  outline-offset: -2px;
 }
-
-/* Campos de formulário */
-.field {
-  @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition-colors focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200;
-}
-.field-label {
-  @apply mb-1.5 block text-sm font-semibold text-gray-700;
-}
-
-/* Animações discretas */
-@keyframes fr-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.fr-fade-up {
-  animation: fr-fade-up 0.5s ease-out both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .fr-fade-up {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 }
-
-/* ===== Vitrine — animações e detalhes ===== */
-
-/* Entrada escalonada dos cards */
-@keyframes fr-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.98);
+@media (max-width: 374px) {
+  select {
+    font-size: 13px;
+    padding-inline: 4px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-.fr-rise {
-  opacity: 0;
-  animation: fr-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Faixa ticker industrial */
-@keyframes fr-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.fr-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: fr-marquee 36s linear infinite;
-}
-.fr-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* Elemento flutuante decorativo */
-@keyframes fr-drift {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-16px) rotate(8deg); }
-}
-.fr-drift {
-  animation: fr-drift 8s ease-in-out infinite;
-}
-@keyframes fr-drift-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(12px) rotate(-6deg); }
-}
-.fr-drift-slow {
-  animation: fr-drift-slow 11s ease-in-out infinite;
-}
-
-/* Brilho que atravessa o card no hover */
-.fr-shine {
-  position: relative;
-}
-.fr-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(249, 115, 22, 0.08) 50%,
-    transparent 60%
-  );
-  transform: translateX(-100%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-.fr-shine:hover::after {
-  transform: translateX(100%);
-}
-
-/* Pulso suave no contador do pedido */
-@keyframes fr-pop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.25); }
-  100% { transform: scale(1); }
-}
-.fr-pop {
-  animation: fr-pop 0.35s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fr-rise,
-  .fr-marquee-track,
-  .fr-drift,
-  .fr-drift-slow,
-  .fr-pop {
-    animation: none;
-    opacity: 1;
-  }
-  .fr-shine::after {
-    display: none;
+  header button {
+    padding-inline: 6px;
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import ProductDrawing from "./ProductDrawing";
+import { useEffect, useMemo, useState } from "react";
 import {
   DEMO_COLLECTIONS,
   DEMO_WHATSAPP,
@@ -18,7 +19,6 @@ interface OrderItem {
 }
 
 const NAV = [
-  { href: "#experiencia", label: "A loja" },
   { href: "#catalogo", label: "Catálogo" },
   { href: "#localizacao", label: "Localização" },
 ];
@@ -37,7 +37,7 @@ function whatsappUrl(items: OrderItem[]): string {
     ...items.map(
       (it, i) =>
         `${i + 1}. ${it.product.name} — ${it.quantity} un.` +
-        (it.product.subtitle ? ` (${it.product.subtitle})` : "")
+        (it.product.subtitle ? ` (${it.product.subtitle})` : ""),
     ),
     "",
     "Nome:",
@@ -56,7 +56,7 @@ export default function DemoShowcase() {
 
   const allProducts = useMemo(
     () => DEMO_COLLECTIONS.flatMap((c) => c.items),
-    []
+    [],
   );
 
   const filtered = useMemo(() => {
@@ -70,7 +70,7 @@ export default function DemoShowcase() {
         [p.name, p.subtitle, p.description, ...p.tags]
           .join(" ")
           .toLowerCase()
-          .includes(term)
+          .includes(term),
       );
     }
     switch (sort) {
@@ -82,29 +82,61 @@ export default function DemoShowcase() {
         return [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
       default:
         return [...list].sort(
-          (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false)
+          (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
         );
     }
   }, [allProducts, activeCollection, query, sort]);
 
-  const grouped = useMemo(() => {
-    const map = new Map<string, DemoProduct[]>();
-    for (const p of filtered) {
-      if (!map.has(p.collection)) map.set(p.collection, []);
-      map.get(p.collection)!.push(p);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("fr-order") || "{}");
+      setOrder(
+        allProducts.flatMap((product) => {
+          const quantity = saved[product.id];
+          return Number.isSafeInteger(quantity) && quantity > 0
+            ? [{ product, quantity }]
+            : [];
+        }),
+      );
+    } catch {
+      /* Armazenamento indisponível */
     }
-    return [...map.entries()];
-  }, [filtered]);
+    setLoaded(true);
+  }, [allProducts]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      sessionStorage.setItem(
+        "fr-order",
+        JSON.stringify(
+          Object.fromEntries(order.map((i) => [i.product.id, i.quantity])),
+        ),
+      );
+    } catch {
+      /* O pedido continua em memória. */
+    }
+  }, [loaded, order]);
+
+  useEffect(() => {
+    if (!detail && !orderOpen) return;
+    const dialog = document.querySelector("dialog");
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, [detail, orderOpen]);
 
   const countInOrder = (p: DemoProduct) =>
-    order.filter((i) => i.product.id === p.id).reduce((s, i) => s + i.quantity, 0);
+    order
+      .filter((i) => i.product.id === p.id)
+      .reduce((s, i) => s + i.quantity, 0);
 
   function addToOrder(product: DemoProduct) {
     setOrder((prev) => {
       const existing = prev.find((i) => i.product.id === product.id);
       if (existing) {
         return prev.map((i) =>
-          i.product.id === product.id ? { ...i, quantity: i.quantity + 1 } : i
+          i.product.id === product.id ? { ...i, quantity: i.quantity + 1 } : i,
         );
       }
       return [...prev, { product, quantity: 1 }];
@@ -116,9 +148,9 @@ export default function DemoShowcase() {
     setOrder((prev) =>
       prev
         .map((i) =>
-          i.product.id === id ? { ...i, quantity: i.quantity + delta } : i
+          i.product.id === id ? { ...i, quantity: i.quantity + delta } : i,
         )
-        .filter((i) => i.quantity > 0)
+        .filter((i) => i.quantity > 0),
     );
   }
 
@@ -128,22 +160,25 @@ export default function DemoShowcase() {
     <div className="min-h-screen bg-[#0d0f12] text-gray-100">
       {/* ===== Header ===== */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0d0f12]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-1 px-3 py-2 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500 font-black text-[#0d0f12]">
               FR
             </span>
             <span className="leading-tight">
-              <span className="block text-sm font-extrabold tracking-wide">
+              <span className="block text-xs sm:text-sm font-extrabold">
                 FR PARAFUSOS
               </span>
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-gray-400">
+              <span className="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-gray-400">
                 Fixadores &amp; Ferramentas
               </span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Seções">
+          <nav
+            className="hidden items-center gap-1 md:flex"
+            aria-label="Seções"
+          >
             {NAV.map((n) => (
               <a
                 key={n.href}
@@ -163,7 +198,7 @@ export default function DemoShowcase() {
             Meu pedido
             <span
               key={orderCount}
-              className="fr-pop inline-block rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-[#0d0f12]"
+              className="inline-block rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-[#0d0f12]"
             >
               {orderCount}
             </span>
@@ -172,160 +207,66 @@ export default function DemoShowcase() {
       </header>
 
       {/* ===== Hero ===== */}
-      <section id="top" className="relative overflow-hidden border-b border-white/10">
-        <div className="fr-hazard h-1.5" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          {/* Elementos decorativos flutuantes */}
-          <div className="pointer-events-none absolute -top-4 right-8 hidden lg:block" aria-hidden="true">
-            <svg width="120" height="120" viewBox="0 0 48 48" fill="none" className="fr-drift opacity-[0.12]">
-              <path d="M24 2 L42.5 12.5 L42.5 35.5 L24 46 L5.5 35.5 L5.5 12.5 Z" stroke="#f97316" strokeWidth="1" />
-              <path d="M24 7 L38.5 15.2 L38.5 32.8 L24 41 L9.5 32.8 L9.5 15.2 Z" stroke="#f97316" strokeWidth="1" />
-              <path d="M20 16 H28 M18 22 H30 M20 28 H28 M22 34 H26" stroke="#f97316" strokeWidth="1.4" strokeLinecap="round" />
-            </svg>
-          </div>
-          <div className="pointer-events-none absolute bottom-10 right-40 hidden xl:block" aria-hidden="true">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="1.4" className="fr-drift-slow opacity-[0.15]">
-              <circle cx="12" cy="12" r="3.2" />
-              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" strokeLinecap="round" />
-            </svg>
-          </div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
-            Catálogo demonstração · Ivinhema — MS
-          </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Os fixadores certos para o seu projeto.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-gray-400">
-            Monte sua lista e envie direto no WhatsApp para confirmar
-            medidas, marcas e disponibilidade.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#catalogo" className="btn-primary text-base">
-              Explorar catálogo
-            </a>
-            <a
-              href={whatsappUrl([])}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline !border-white/20 !text-white hover:!border-orange-500"
-            >
-              Falar no WhatsApp
+      <section id="top" className="bg-[#171b21]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 md:py-8 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-bold tracking-widest uppercase text-orange-400">
+              Ivinhema · MS
+            </p>
+            <h1 className="mt-2 max-w-lg text-3xl sm:text-5xl font-extrabold tracking-tight">
+              Os fixadores certos para o seu projeto.
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-gray-300">
+              Monte seu pedido e solicite um orçamento pelo WhatsApp.
+            </p>
+            <a href="#catalogo" className="btn-primary mt-5">
+              Explorar catálogo ↓
             </a>
           </div>
-          <p className="mt-6 text-xs text-gray-500">
-            * Vitrine de demonstração com produtos fictícios. Dados do catálogo
-            oficial serão cadastrados pela loja.
-          </p>
+          <ProductDrawing hero id="psx-cabeca" />
         </div>
       </section>
-
-      {/* ===== Ticker industrial ===== */}
-      <div className="overflow-hidden border-b border-white/10 bg-[#0a0c0f] py-3" aria-hidden="true">
-        <div className="fr-marquee-track gap-10 text-xs font-bold uppercase tracking-[0.25em] text-gray-500">
-          {[0, 1].map((half) => (
-            <div key={half} className="flex shrink-0 gap-10">
-              {[
-                "Parafusos",
-                "Porcas",
-                "Arruelas",
-                "Buchas",
-                "Ferramentas",
-                "Fixadores",
-                "Orçamento pelo WhatsApp",
-                "Ivinhema — MS",
-              ].map((word) => (
-                <span key={`${half}-${word}`} className="flex items-center gap-10 whitespace-nowrap">
-                  {word} <span className="text-orange-500">◆</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ===== A loja ===== */}
-      <section id="experiencia" className="border-b border-white/10">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
-            01 · A loja
-          </p>
-          <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-            Parafusos, fixadores e ferramentas
-            <span className="block text-gray-400">em um só lugar.</span>
-          </h2>
-          <p className="mt-4 max-w-2xl text-gray-400">
-            A FR Parafusos atende Ivinhema e região com catálogo organizado por
-            categoria, busca por código e medida, e orçamento rápido pelo
-            WhatsApp — sem burocracia.
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {[
-              {
-                big: "5,0",
-                stars: true,
-                label: "no Google · 11 avaliações",
-                href: "https://www.google.com/maps/place/FR+Parafusos+-+Av.+Reynaldo+Massi+-+Vit%C3%B3ria,+Ivinhema+-+MS,+79740-000/",
-              },
-              { big: "6", label: "coleções organizadas" },
-              { big: "1", label: "pedido, direto no WhatsApp" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-5"
-              >
-                <p className="flex items-baseline gap-2 text-3xl font-extrabold text-orange-400">
-                  {stat.big}
-                  {stat.stars && (
-                    <span className="text-xl text-orange-400" aria-hidden="true">
-                      ★★★★★
-                    </span>
-                  )}
-                </p>
-                {stat.href ? (
-                  <a
-                    href={stat.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-block text-sm text-gray-400 underline-offset-2 hover:text-orange-400 hover:underline"
-                  >
-                    {stat.label} ↗
-                  </a>
-                ) : (
-                  <p className="mt-1 text-sm text-gray-400">{stat.label}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Catálogo ===== */}
-      <section id="catalogo" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
-          02 · Catálogo
+      <section id="catalogo" className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <h2 className="text-2xl font-bold">Catálogo</h2>
+        <p className="mt-1 text-xs text-gray-400">
+          Vitrine de demonstração com produtos fictícios. Dados do catálogo
+          oficial serão cadastrados pela loja.
         </p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">
-            Encontre por nome, código ou medida.
-          </h2>
-        </div>
-
-        {/* Busca + ordenação */}
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1">
+        <div className="mt-4 grid grid-cols-[1fr_112px] gap-2 sm:flex">
+          <div className="relative col-span-2 flex-1">
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar parafusos, arruelas, buchas…"
+              placeholder="Buscar por nome ou medida"
               aria-label="Buscar no catálogo"
-              className="w-full rounded-lg border border-white/15 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+              className="w-full rounded-lg border border-white/15 bg-white/5 py-3 pl-10 pr-2 text-base text-white placeholder-gray-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
             />
-            <svg className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               <circle cx="11" cy="11" r="7" />
               <path d="M21 21l-4.3-4.3" />
             </svg>
           </div>
+          <select
+            aria-label="Categoria"
+            value={activeCollection}
+            onChange={(e) => setActiveCollection(e.target.value)}
+          >
+            <option value="Todos">Categorias</option>
+            {DEMO_COLLECTIONS.map((c) => (
+              <option key={c.name}>{c.name}</option>
+            ))}
+          </select>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
@@ -339,175 +280,99 @@ export default function DemoShowcase() {
           </select>
         </div>
 
-        {/* Filtros de coleção */}
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
-          {["Todos", ...DEMO_COLLECTIONS.map((c) => c.name)].map((name) => {
-            const count =
-              name === "Todos"
-                ? allProducts.length
-                : allProducts.filter((p) => p.collection === name).length;
-            return (
-              <button
-                key={name}
-                type="button"
-                onClick={() => setActiveCollection(name)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
-                  activeCollection === name
-                    ? "scale-105 bg-orange-500 text-[#0d0f12] shadow-md shadow-orange-500/25"
-                    : "border border-white/15 text-gray-300 hover:-translate-y-0.5 hover:border-orange-500/60"
-                }`}
-              >
-                {name}{" "}
-                <span className="text-xs opacity-70">
-                  {String(count).padStart(2, "0")}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="mt-6 text-sm text-gray-500" aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}
+        <p className="my-3 text-sm text-gray-400" aria-live="polite">
+          {filtered.length}{" "}
+          {filtered.length === 1
+            ? "produto encontrado"
+            : "produtos encontrados"}
         </p>
 
-        {/* Grades por coleção */}
-        {grouped.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-dashed border-white/15 p-12 text-center text-gray-500">
+        {filtered.length === 0 ? (
+          <div className="mt-6 rounded-xl border border-dashed border-white/15 p-12 text-center text-gray-400">
             Nenhum produto encontrado.
           </div>
         ) : (
-          grouped.map(([collection, items], gi) => (
-            <div key={collection} className="mt-10">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 className="flex items-baseline gap-3 text-lg font-extrabold uppercase tracking-wide">
-                  <span className="text-sm font-black text-orange-500/60">
-                    {String(gi + 1).padStart(2, "0")}
-                  </span>
-                  Coleção <span className="text-orange-400">{collection}</span>
-                </h3>
-                <span className="text-xs uppercase tracking-widest text-gray-500">
-                  {String(items.length).padStart(2, "0")} itens
-                </span>
-              </div>
-
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((product, pi) => {
-                  const inOrder = countInOrder(product);
-                  return (
-                    <article
-                      key={product.id}
-                      className="fr-rise fr-shine group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-xl hover:shadow-orange-500/10"
-                      style={{ animationDelay: `${(gi * 3 + pi) * 0.06}s` }}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filtered.map((product) => {
+              const count = countInOrder(product);
+              return (
+                <article
+                  key={product.id}
+                  className="flex flex-col rounded-xl overflow-hidden bg-[#1b2027]"
+                >
+                  <button
+                    className="text-left group"
+                    onClick={() => setDetail(product)}
+                  >
+                    <div className="bg-[#edf0f3]">
+                      {product.image ? (
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          loading="lazy"
+                          className="h-32 w-full object-contain"
+                        />
+                      ) : (
+                        <ProductDrawing id={product.id} />
+                      )}
+                    </div>
+                    <div className="p-4 pb-3">
+                      <h3 className="font-bold">{product.name}</h3>
+                      <p className="text-sm mt-1 text-gray-300">
+                        {product.subtitle}
+                      </p>
+                      <span className="block mt-2 text-sm text-orange-400 group-hover:underline">
+                        Ver detalhes →
+                      </span>
+                    </div>
+                  </button>
+                  <div className="mt-auto px-4 pb-4">
+                    <p className="mb-2 text-sm font-medium">Consulte o preço</p>
+                    <button
+                      className="add w-full"
+                      onClick={() => addToOrder(product)}
                     >
-                      {/* Fotografia — placeholder elegante até as fotos reais */}
-                      <div className="relative flex aspect-video items-center justify-center overflow-hidden border-b border-white/5 bg-gradient-to-br from-[#161a20] to-[#0d0f12]">
-                        {product.image ? (
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        ) : (
-                          <>
-                            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3a4150" strokeWidth="1.2" aria-hidden="true">
-                              <circle cx="12" cy="12" r="3.2" />
-                              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" strokeLinecap="round" />
-                            </svg>
-                            <div className="fr-hazard absolute inset-x-0 bottom-0 h-1 opacity-40" aria-hidden="true" />
-                          </>
-                        )}
-                        {product.featured && (
-                          <span className="absolute left-3 top-3 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#0d0f12]">
-                            Destaque
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex flex-1 flex-col p-5">
-                        <p className="text-[11px] font-semibold uppercase tracking-widest text-orange-400">
-                          {product.subtitle}
-                        </p>
-                        <h4 className="mt-1 text-lg font-bold text-white">
-                          {product.name}
-                        </h4>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">
-                          {product.description}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {product.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-gray-300"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="mt-4 flex items-center justify-between gap-2">
-                          <p className="text-sm font-bold text-white">
-                            {product.price === null
-                              ? "Consulte o preço"
-                              : `R$ ${product.price.toFixed(2)}`}
-                          </p>
-                          <div className="flex gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setDetail(product)}
-                              className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-gray-200 transition-colors hover:border-orange-500/60"
-                            >
-                              Detalhes
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => addToOrder(product)}
-                              className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                                inOrder > 0
-                                  ? "bg-orange-400 text-[#0d0f12]"
-                                  : "bg-orange-500 text-[#0d0f12] hover:bg-orange-400"
-                              }`}
-                            >
-                              {inOrder > 0 ? `No pedido (${inOrder})` : "Adicionar"}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          ))
+                      {count
+                        ? `Adicionar mais (${count} no pedido)`
+                        : "+ Adicionar ao pedido"}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         )}
 
-        <div className="mt-12 rounded-xl border border-orange-500/30 bg-gradient-to-r from-orange-500/10 via-orange-500/5 to-transparent p-8 text-center">
-          <p className="text-sm text-gray-300">
-            Não encontrou o item? Peça o catálogo atualizado ou descreva o que
-            precisa:
-          </p>
+        <p className="pt-6 text-sm text-gray-300">
+          Não encontrou o item?{" "}
           <a
-            href={whatsappUrl(order)}
+            className="text-orange-400"
+            href={whatsappUrl([])}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary mt-4"
           >
-            Pedir pelo WhatsApp
+            Falar no WhatsApp →
           </a>
-        </div>
+        </p>
       </section>
 
       {/* ===== Localização ===== */}
-      <section id="localizacao" className="border-t border-white/10 bg-white/[0.02]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section
+        id="localizacao"
+        className="border-t border-white/10 bg-white/[0.02]"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
-            03 · Localização
+            Localização
           </p>
           <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
             FR Parafusos · Ivinhema — MS
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/10 p-5">
-              <p className="text-[11px] uppercase tracking-widest text-gray-500">Endereço</p>
+              <p className="text-[11px] uppercase tracking-widest text-gray-400">
+                Endereço
+              </p>
               <p className="mt-1 text-sm text-gray-300">
                 Av. Reynaldo Massi — Vitória, Ivinhema — MS
                 <br />
@@ -519,15 +384,21 @@ export default function DemoShowcase() {
                 rel="noopener noreferrer"
                 className="mt-3 inline-block text-xs font-semibold uppercase tracking-widest text-orange-400 hover:text-orange-300"
               >
-                Abrir rota ↗
+                Abrir rota →
               </a>
             </div>
             <div className="rounded-xl border border-white/10 p-5">
-              <p className="text-[11px] uppercase tracking-widest text-gray-500">Atendimento</p>
-              <p className="mt-1 text-sm text-gray-300">Confirme pelo WhatsApp</p>
+              <p className="text-[11px] uppercase tracking-widest text-gray-400">
+                Atendimento
+              </p>
+              <p className="mt-1 text-sm text-gray-300">
+                Confirme pelo WhatsApp
+              </p>
             </div>
             <div className="rounded-xl border border-white/10 p-5">
-              <p className="text-[11px] uppercase tracking-widest text-gray-500">Contato</p>
+              <p className="text-[11px] uppercase tracking-widest text-gray-400">
+                Contato
+              </p>
               <a
                 href="https://wa.me/556798146621"
                 target="_blank"
@@ -542,7 +413,7 @@ export default function DemoShowcase() {
                 rel="noopener noreferrer"
                 className="mt-2 inline-block text-sm font-semibold text-orange-400 hover:text-orange-300"
               >
-                ★ 5,0 no Google · 11 avaliações ↗
+                Ver no Google Maps →
               </a>
             </div>
           </div>
@@ -563,7 +434,7 @@ export default function DemoShowcase() {
 
       {/* ===== Footer ===== */}
       <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-gray-500 sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-gray-400 sm:flex-row sm:px-6">
           <p>FR Parafusos · Catálogo de demonstração</p>
           <a href="#top" className="hover:text-orange-400">
             Voltar ao topo ↑
@@ -573,14 +444,14 @@ export default function DemoShowcase() {
 
       {/* ===== Painel do pedido ===== */}
       {orderOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center"
-          role="dialog"
+        <dialog
+          onCancel={() => setOrderOpen(false)}
+          className="m-auto w-full max-w-lg bg-transparent p-3 text-white backdrop:bg-black/75"
           aria-modal="true"
           aria-label="Meu pedido"
           onClick={(e) => e.target === e.currentTarget && setOrderOpen(false)}
         >
-          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-white/10 bg-[#14171c] p-6 sm:rounded-2xl">
+          <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-white/10 bg-[#14171c] p-4 sm:rounded-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold">
                 Meu pedido{" "}
@@ -597,7 +468,7 @@ export default function DemoShowcase() {
             </div>
 
             {order.length === 0 ? (
-              <p className="mt-6 text-sm text-gray-500">
+              <p className="mt-6 text-sm text-gray-400">
                 Seu pedido está vazio. Adicione produtos do catálogo.
               </p>
             ) : (
@@ -606,40 +477,49 @@ export default function DemoShowcase() {
                   {order.map((item) => (
                     <li
                       key={item.product.id}
-                      className="flex items-start justify-between gap-3 rounded-lg border border-white/10 p-4"
+                      className="border-b border-white/10 pb-3"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-white">
+                        <p className="text-sm font-bold text-white">
                           {item.product.name}
                         </p>
-                        <p className="truncate text-xs text-gray-500">
+                        <p className="text-xs text-gray-400">
                           {item.product.subtitle}
                         </p>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2">
+                      <div className="mt-2 flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.product.id, -1)}
                           aria-label={`Remover uma unidade de ${item.product.name}`}
-                          className="h-8 w-8 rounded-md border border-white/15 text-gray-300 hover:border-orange-500/60"
+                          className="h-10 w-10 rounded-md border border-white/15 text-gray-300 hover:border-orange-500/60"
                         >
                           −
                         </button>
-                        <span className="w-6 text-center text-sm font-bold">
-                          {item.quantity}
-                        </span>
+                        <Quantity item={item} update={updateQuantity} />
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.product.id, 1)}
                           aria-label={`Adicionar uma unidade de ${item.product.name}`}
-                          className="h-8 w-8 rounded-md border border-white/15 text-gray-300 hover:border-orange-500/60"
+                          className="h-10 w-10 rounded-md border border-white/15 text-gray-300 hover:border-orange-500/60"
                         >
                           +
+                        </button>
+                        <button
+                          className="ml-auto text-sm text-orange-400"
+                          onClick={() =>
+                            updateQuantity(item.product.id, -item.quantity)
+                          }
+                        >
+                          Remover
                         </button>
                       </div>
                     </li>
                   ))}
                 </ul>
+                <p className="mt-4 text-sm">
+                  Total de unidades: <strong>{orderCount}</strong>
+                </p>
 
                 <a
                   href={whatsappUrl(order)}
@@ -647,27 +527,27 @@ export default function DemoShowcase() {
                   rel="noopener noreferrer"
                   className="btn-primary mt-6 w-full"
                 >
-                  Enviar pedido pelo WhatsApp
+                  Orçamento via WhatsApp
                 </a>
-                <p className="mt-3 text-center text-xs text-gray-500">
+                <p className="mt-3 text-center text-xs text-gray-400">
                   A mensagem abre no WhatsApp para você confirmar o envio.
                 </p>
               </>
             )}
           </div>
-        </div>
+        </dialog>
       )}
 
       {/* ===== Modal de detalhes ===== */}
       {detail && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          role="dialog"
+        <dialog
+          onCancel={() => setDetail(null)}
+          className="m-auto w-full max-w-lg bg-transparent p-3 text-white backdrop:bg-black/75"
           aria-modal="true"
           aria-label={detail.name}
           onClick={(e) => e.target === e.currentTarget && setDetail(null)}
         >
-          <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#14171c] p-6 sm:p-8">
+          <div className="max-h-[85dvh] overflow-y-auto w-full max-w-lg rounded-2xl border border-white/10 bg-[#14171c] p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-orange-400">
@@ -707,7 +587,9 @@ export default function DemoShowcase() {
                 <p className="text-[11px] font-bold uppercase tracking-widest text-orange-400">
                   Orientação
                 </p>
-                <p className="mt-1 text-sm text-gray-300">{detail.orientation}</p>
+                <p className="mt-1 text-sm text-gray-300">
+                  {detail.orientation}
+                </p>
               </div>
             )}
 
@@ -722,8 +604,38 @@ export default function DemoShowcase() {
               Adicionar ao pedido +
             </button>
           </div>
-        </div>
+        </dialog>
       )}
     </div>
+  );
+}
+
+function Quantity({
+  item,
+  update,
+}: {
+  item: OrderItem;
+  update: (id: string, delta: number) => void;
+}) {
+  const [empty, setEmpty] = useState(false);
+  return (
+    <input
+      type="number"
+      min="1"
+      inputMode="numeric"
+      aria-label={`Quantidade de ${item.product.name}`}
+      value={empty ? "" : item.quantity}
+      className="w-16 py-2 text-center bg-white/5 rounded"
+      onChange={(e) => {
+        const n = e.target.valueAsNumber;
+        setEmpty(!e.target.value);
+        if (Number.isSafeInteger(n) && n > 0)
+          update(item.product.id, n - item.quantity);
+      }}
+      onBlur={() => setEmpty(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+      }}
+    />
   );
 }
