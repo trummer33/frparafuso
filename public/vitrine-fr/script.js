@@ -104,7 +104,7 @@ const isCatalog=location.pathname.replace(/\/$/,"")==="/catalogo";
 const params=new URLSearchParams(location.search);
 const categoryParam=params.get("categoria");
 let category=isCatalog&&categories.some(c=>c.id===categoryParam)?categoryParam:"all", query="", sort="default", cart=[], notes="";
-const featuredNames=["Parafuso sextavado","Joelho PVC","Tomada de parede","Tinta spray","Caixa de ferramentas","Escada de alumínio"];
+const featuredNames=["Parafuso sextavado","Trena","Disco abrasivo","Tinta spray","Pincel","Lona plástica preta"];
 if(isCatalog){document.title="Catálogo | FR Parafusos";$("homeHero").hidden=true;$("categorias").hidden=true;$("homeHow").hidden=true;$("contato").hidden=true;$("catalogControls").hidden=false;$("catalogFilters").hidden=false;$("catalogCta").hidden=true;$("catalogKicker").textContent="CATÁLOGO COMPLETO";$("catalogTitle").textContent="Encontre o que precisa";$("catalogIntro").textContent="Pesquise por nome ou categoria e monte sua lista de orçamento.";document.querySelector('nav a[href="/catalogo"]').setAttribute("aria-current","page");}
 try{const raw=JSON.parse(localStorage.getItem("fr-demo-cart-v1")||"{}");if(Array.isArray(raw.items)) cart=raw.items.filter(x=>x&&typeof x.name==="string"&&typeof x.id==="string"&&Number.isFinite(+x.quantity)).slice(0,100).map(x=>({...x,quantity:Math.min(9999,Math.max(1,Math.round(+x.quantity))),measure:String(x.measure||"").slice(0,120)}));notes=typeof raw.notes==="string"?raw.notes.slice(0,500):"";}catch{}
 const save=()=>{try{localStorage.setItem("fr-demo-cart-v1",JSON.stringify({items:cart,notes}))}catch{}};
