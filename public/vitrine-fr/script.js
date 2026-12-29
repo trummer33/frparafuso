@@ -36,12 +36,14 @@ const records = [
  ["ferramentas","Nível de bolha","Auxilia no alinhamento durante trabalhos.","level"],
  ["ferramentas","Alicate","Para manutenção geral; escolha o tipo.","pliers"],
  ["ferramentas","Trena","Para medição; consulte o comprimento.","tapeMeasure"],
+ ["ferramentas","Disco abrasivo","Para corte ou desbaste conforme o modelo; confirme aplicação e medida.","disc"],
  ["obra","Carrinho de mão","Transporte de materiais; confirme modelo.","wheelbarrow"],
  ["obra","Pá","Movimentação de materiais; consulte formato.","shovel"],
  ["obra","Rastelo","Ferramenta de limpeza e jardinagem.","rake"],
  ["obra","Vassoura","Para limpeza de pátio e ambientes.","broom"],
  ["obra","Cavadeira","Para trabalhos de solo; consulte modelo.","shovel"],
  ["obra","Peneira","Para separação de materiais; consulte malha.","drain"],
+ ["obra","Lona plástica preta","Para cobrir e proteger materiais; consulte espessura e dimensões.","tarp"],
  ["utilidades","Pneu para carrinho de mão","Reposição; confirme aro e medida.","wheel"],
  ["utilidades","Câmara de ar","Para carrinho de mão; confira medida.","washer"],
  ["utilidades","Produto de limpeza automotiva","Consulte a finalidade e o volume.","bottle"],
@@ -54,6 +56,8 @@ const normalize=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toL
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const categoryName=id=>categories.find(c=>c.id===id)?.name??"Personalizado";
 const shape={
+ tarp:'<path d="M13 19h42q14 0 14 13v43H13z" fill="#38495a"/><ellipse cx="34" cy="19" rx="21" ry="9" fill="#65717e"/><ellipse cx="34" cy="19" rx="11" ry="4" fill="#283949"/><path d="M18 36h47M18 44h47M18 52h47" stroke="#728297" opacity=".5"/>',
+ disc:'<circle cx="40" cy="42" r="32" fill="#4a5361"/><circle cx="40" cy="42" r="21" fill="#d9ae3e"/><circle cx="40" cy="42" r="8" fill="#eef2f6"/><path d="M19 23l7 7M61 23l-7 7M19 61l7-7M61 61l-7-7" stroke="#adb4ba"/>',
  bolt:'<path d="M18 16h41l10 14-10 14H18L8 30z" fill="#a9b7c6"/><path d="M27 44h23v40H27z" fill="#bac8d6"/><path d="M26 54h25M26 62h25M26 70h25M26 78h25"/>',
  screw:'<path d="M24 12h28l6 14-12 9v42l-8 10-8-10V35l-12-9z" fill="#b9c7d6"/><path d="M25 24h26M28 48l18-6M28 59l18-6M28 70l18-6"/>',
  nut:'<path d="M40 7l30 17v34L40 75 10 58V24z" fill="#b6c6d6"/><circle cx="40" cy="41" r="17" fill="#edf2f6"/><path d="M17 27l23-14 22 14" opacity=".5"/>',
